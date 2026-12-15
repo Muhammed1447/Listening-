@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار فهم المسموع الشامل — معهد اللغة العربية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f4c3a;
+      --primary-light: #166950;
+      --primary-dark: #093125;
+      --gold: #c59b27;
+      --gold-soft: #f7f1de;
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --text: #1c2824;
+      --muted: #5a6b65;
+      --border: #dce4e0;
+      --success-bg: #e7f7ee;
+      --success-border: #1e9e5a;
+      --success-text: #115c34;
+      --error-bg: #fdecec;
+      --error-border: #d93838;
+      --error-text: #8c1d1d;
+      --shadow: 0 10px 30px rgba(15, 76, 58, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 2.2rem 1.2rem 2.8rem;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(197, 155, 39, 0.6);
+      color: #fbe8a6;
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    header h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      color: #d9e8e2;
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Sticky Dashboard Bar */
+    .dashboard-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .dashboard-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .stats-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .stat-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .stat-pill.score {
+      background: var(--gold-soft);
+      border-color: #e4cf8b;
+      color: #705306;
+    }
+
+    .progress-wrap {
+      flex: 1 1 200px;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #e1e8e5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 42px;
+      text-align: left;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1050px;
+      width: 100%;
+      margin: 1.6rem auto 3rem;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    /* Filter & Controls */
+    .controls-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      flex: 1;
+    }
+
+    .filter-group label {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    select {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      min-width: 240px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
+    /* Section Header */
+    .section-banner {
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 1rem 1.4rem;
+      border-radius: 14px;
+      margin: 2rem 0 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-right: 6px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(15, 76, 58, 0.14);
+    }
+
+    .section-banner h2 {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .section-count {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      margin-bottom: 1.1rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .q-card.answered-correct {
+      border-color: var(--success-border);
+      border-width: 2px;
+    }
+
+    .q-card.answered-wrong {
+      border-color: var(--error-border);
+      border-width: 2px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    .q-type-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 0.2rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .q-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.9;
+    }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .options-grid.tf-grid {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.75;
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fafcfb;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f7f4;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e6eeea;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success-border);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--error-border);
+      color: #fff;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-bg);
+      border-right: 5px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-box.wrong {
+      background: var(--error-bg);
+      border-right: 5px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .feedback-status {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .feedback-detail {
+      font-size: 0.98rem;
+      line-height: 1.85;
+      white-space: pre-line;
+    }
+
+    /* Final Summary Card */
+    .final-stage {
+      background: linear-gradient(135deg, #ffffff 0%, #f7fbf9 100%);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 2.2rem 1.5rem;
+      margin-top: 2.5rem;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(15, 76, 58, 0.12);
+    }
+
+    .final-stage h3 {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .blessing-text {
+      font-family: 'Amiri', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--primary-dark);
+      display: inline-block;
+      padding: 0.45rem 2rem;
+      border-radius: 999px;
+      margin: 0.8rem 0 1.2rem;
+      box-shadow: 0 6px 18px rgba(9, 49, 37, 0.2);
+    }
+
+    .final-score-display {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .final-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .final-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1.4rem;
+      min-width: 140px;
+    }
+
+    .final-box strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #e6f0ec;
+      text-align: center;
+      padding: 1.8rem 1rem;
+      border-top: 4px solid var(--gold);
+      margin-top: auto;
+    }
+
+    .dev-credit {
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    .dev-credit .label {
+      color: #fbe8a6;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .dev-credit .name {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0.2rem 0;
+    }
+
+    .dev-credit .role {
+      font-size: 0.98rem;
+      color: #b8d3c8;
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .q-card { padding: 1.1rem; }
+      .q-title { font-size: 1.2rem; }
+      .option-btn { font-size: 0.96rem; padding: 0.75rem 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-top">مقرر الاستماع — معهد اللغة العربية</div>
+    <h1>الاختبار التفاعلي الشامل لفهم المسموع</h1>
+    <p>جميع نصوص وأسئلة المنهج كاملةً بالنص الحرفي وإجاباتها المعتمدة من المقاطع الصوتية</p>
+  </header>
+
+  <div class="dashboard-bar">
+    <div class="dashboard-inner">
+      <div class="stats-group">
+        <div class="stat-pill">📋 إجمالي الأسئلة: <span id="totalCount">0</span></div>
+        <div class="stat-pill">✅ تم الحل: <span id="answeredCount">0</span></div>
+        <div class="stat-pill score">🏆 الدرجة: <span id="scoreCount">0</span> / <span id="totalScoreMax">0</span></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressPercent">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="controls-card">
+      <div class="filter-group">
+        <label for="sectionFilter">تصفية حسب الدرس:</label>
+        <select id="sectionFilter" onchange="renderQuiz()">
+          <option value="all">جميع الدروس والنصوص (61 سؤالاً)</option>
+        </select>
+      </div>
+      <div class="action-btns">
+        <button class="btn btn-primary" onclick="scrollToResult()">عرض النتيجة النهائية</button>
+        <button class="btn btn-outline" onclick="resetQuiz()">إعادة الاختبار من البداية</button>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <section class="final-stage" id="finalStage">
+      <h3>النتيجة النهائية للاختبار</h3>
+      <div class="blessing-text">بَارَكَ اللَّهُ فِيكَ</div>
+      <div class="final-score-display">
+        درجتك النهائية: <span id="finalScore">0</span> من <span id="finalTotal">0</span> (<span id="finalPercent">0%</span>)
+      </div>
+      <div class="final-grid">
+        <div class="final-box">
+          <strong id="finalCorrect" style="color: var(--success-border);">0</strong>
+          <span>إجابات صحيحة</span>
+        </div>
+        <div class="final-box">
+          <strong id="finalWrong" style="color: var(--error-border);">0</strong>
+          <span>إجابات خاطئة</span>
+        </div>
+        <div class="final-box">
+          <strong id="finalRemaining">0</strong>
+          <span>أسئلة متبقية</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="resetQuiz()">إعادة المحاولة</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="dev-credit">
+      <div class="label">تصميم الموقع الإلكتروني وتطويره:</div>
+      <div class="name">محمد الفريد (محمد كفو)</div>
+      <div class="role">(المستشار التقني بوزارة الحج والعمرة)</div>
+    </div>
+  </footer>
+
+  <script>
+    const quizData = [
+      // ==================== 1. الطرف والنوادر ====================
+      {
+        section: "١. الطُّرَفُ وَالنَّوَادِرُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "١. عَمَّ تُعَبِّرُ الطُّرَفُ وَالنَّوَادِرُ؟",
+        options: [
+          "تُعَبِّرُ عَنْ ذَكَاءِ الْعَرَبِ وَلُطْفِهِمْ وَقُدْرَتِهِمْ عَلَى التَّعْبِيرِ الْحَسَنِ مَعَ سُرْعَةِ الْبَدِيهَةِ وَالنَّبَاهَةِ وَالْفِطْنَةِ.",
+          "تُعَبِّرُ عَنْ تَارِيخِ الْحُرُوبِ وَالْفُتُوحَاتِ الْعَرَبِيَّةِ الْقَدِيمَةِ فَقَطْ.",
+          "تُعَبِّرُ عَنْ قَوَاعِدِ النَّحْوِ وَالصَّرْفِ وَالْبَلَاغَةِ فِي الشِّعْرِ الْجَاهِلِيِّ.",
+          "تُعَبِّرُ عَنْ أَخْبَارِ التِّجَارَةِ وَالْأَسْفَارِ الْبَحْرِيَّةِ عِنْدَ الْعَرَبِ."
+        ],
+        correctIndex: 0,
+        exactText: "تُعَبِّرُ عَنْ ذَكَاءِ الْعَرَبِ وَلُطْفِهِمْ وَقُدْرَتِهِمْ عَلَى التَّعْبِيرِ الْحَسَنِ مَعَ سُرْعَةِ الْبَدِيهَةِ وَالنَّبَاهَةِ وَالْفِطْنَةِ."
+      },
+      {
+        section: "١. الطُّرَفُ وَالنَّوَادِرُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٢. هَلْ كِتَابُ كَلِيلَةَ وَدِمْنَةَ قَصَصُ الْأَطْفَالِينَ؟",
+        options: [
+          "نَعَمْ، هُوَ كِتَابٌ خَاصٌّ بِتَعْلِيمِ الْأَطْفَالِ الْقِرَاءَةَ وَالْكِتَابَةَ فَقَطْ.",
+          "لَا، بَلْ هُوَ كِتَابٌ فِيهِ مَجْمُوعَةٌ مِنَ الْحِكَايَاتِ وَالْقَصَصِ وَالنَّوَادِرِ الْمُفِيدَةِ عَلَى أَلْسِنَةِ الْحَيَوَانَاتِ.",
+          "نَعَمْ، هُوَ دِيوَانٌ شِعْرِيٌّ لِلْأَطْفَالِ أَلَّفَهُ الْجَاحِظُ.",
+          "لَا، بَلْ هُوَ كِتَابٌ فِي الطِّبِّ وَصِنَاعَةِ الْأَدْوِيَةِ."
+        ],
+        correctIndex: 1,
+        exactText: "لَا، بَلْ هُوَ كِتَابٌ فِيهِ مَجْمُوعَةٌ مِنَ الْحِكَايَاتِ وَالْقَصَصِ وَالنَّوَادِرِ الْمُفِيدَةِ عَلَى أَلْسِنَةِ الْحَيَوَانَاتِ."
+      },
+      {
+        section: "١. الطُّرَفُ وَالنَّوَادِرُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٣. كَيْفَ تُحَسِّنُ الطُّرَفُ صِحَّةَ الْإِنْسَانِ؟",
+        options: [
+          "حَيْثُ تُسَاعِدُ عَلَى النَّوْمِ الطَّوِيلِ وَالِاسْتِرْخَاءِ الْجَسَدِيِّ.",
+          "حَيْثُ تُنَشِّطُ الْعَقْلَ، وَتُرَوِّحُ عَنِ النَّفْسِ، وَتُدْخِلُ السُّرُورَ إِلَى الْقَلْبِ.",
+          "حَيْثُ تُعَالِجُ الْأَمْرَاضَ الْعُضْوِيَّةَ بَدَلًا مِنَ الدَّوَاءِ.",
+          "حَيْثُ تُقَوِّي الْبَصَرَ وَالسَّمْعَ عِنْدَ كِبَارِ السِّنِّ."
+        ],
+        correctIndex: 1,
+        exactText: "حَيْثُ تُنَشِّطُ الْعَقْلَ، وَتُرَوِّحُ عَنِ النَّفْسِ، وَتُدْخِلُ السُّرُورَ إِلَى الْقَلْبِ."
+      },
+      {
+        section: "١. الطُّرَفُ وَالنَّوَادِرُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٤. مَنْ أَشْهَرُ الظُّرَفَاءِ عِنْدَ الْعَرَبِ؟",
+        options: [
+          "ابْنُ سِينَا، وَالْخَوَارِزْمِيُّ، وَالْبِيرُونِيُّ، وَالْإِدْرِيسِيُّ.",
+          "مِنْهُمُ: الشَّعْبِيُّ، وَالْأَعْمَشُ، وَجُحَا، وَأَشْعَبُ، وَالشَّاعِرُ أَبُو دُلَامَةَ.",
+          "الْمُتَنَبِّي، وَأَبُو تَمَّامٍ، وَالْبُحْتُرِيُّ، وَامْرُؤُ الْقَيْسِ.",
+          "سِيبَوَيْهِ، وَالْخَلِيلُ بْنُ أَحْمَدَ، وَالْكِسَائِيُّ، وَالْفَرَّاءُ."
+        ],
+        correctIndex: 1,
+        exactText: "مِنْهُمُ: الشَّعْبِيُّ، وَالْأَعْمَشُ، وَجُحَا، وَأَشْعَبُ، وَالشَّاعِرُ أَبُو دُلَامَةَ."
+      },
+      {
+        section: "١. الطُّرَفُ وَالنَّوَادِرُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٥. مَا أَشْهَرُ كُتُبِ الطُّرَفِ؟",
+        options: [
+          "كِتَابُ كَلِيلَةَ وَدِمْنَةَ لِابْنِ الْمُقَفَّعِ، وَالْبُخَلَاءِ لِلْجَاحِظِ، وَعُيُونِ الْأَخْبَارِ لِابْنِ قُتَيْبَةَ، وَعُقَلَاءِ الْمَجَانِينِ لِلنَّيْسَابُورِيِّ، وَالْمُسْتَطْرَفِ لِلْأَبْشِيهِيِّ، وَكِتَابَانِ لِابْنِ الْجَوْزِيِّ فِي أَخْبَارِ الْحَمْقَى وَالْمُغَفَّلِينَ وَالْأَذْكِيَاءِ، وَالتَّطْفِيلِ لِلْخَطِيبِ الْبَغْدَادِيِّ.",
+          "كِتَابُ الْعَيْنِ لِلْخَلِيلِ، وَالْكِتَابُ لِسِيبَوَيْهِ، وَلِسَانُ الْعَرَبِ لِابْنِ مَنْظُورٍ.",
+          "كِتَابُ الْقَانُونِ فِي الطِّبِّ لِابْنِ سِينَا، وَالْحَاوِي لِلرَّازِيِّ.",
+          "مُقَدِّمَةُ ابْنِ خَلْدُونَ، وَتَارِيخُ الطَّبَرِيِّ، وَالْكَامِلُ فِي التَّارِيخِ لِابْنِ الْأَثِيرِ."
+        ],
+        correctIndex: 0,
+        exactText: "ذَكَرَ النَّصُّ عِدَّةَ كُتُبٍ مِنْهَا:\n• كِتَابُ كَلِيلَةَ وَدِمْنَةَ لِابْنِ الْمُقَفَّعِ.\n• كِتَابُ الْبُخَلَاءِ لِلْجَاحِظِ.\n• كِتَابُ عُيُونِ الْأَخْبَارِ لِابْنِ قُتَيْبَةَ.\n• كِتَابُ عُقَلَاءِ الْمَجَانِينِ لِلنَّيْسَابُورِيِّ.\n• كِتَابُ الْمُسْتَطْرَفِ فِي كُلِّ فَنٍّ مُسْتَظْرَفٍ لِلْأَبْشِيهِيِّ.\n• كِتَابَانِ لِابْنِ الْجَوْزِيِّ فِي أَخْبَارِ الْحَمْقَى وَالْمُغَفَّلِينَ، وَالْأَذْكِيَاءِ.\n• كِتَابُ التَّطْفِيلِ لِلْخَطِيبِ الْبَغْدَادِيِّ."
+      },
+      {
+        section: "١. الطُّرَفُ وَالنَّوَادِرُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٦. هَلْ تَدُلُّ سُرْعَةُ الْبَدِيهَةِ عَلَى الذَّكَاءِ وَالْفِطْنَةِ؟",
+        options: [
+          "لَا، بَلْ تَدُلُّ عَلَى التَّسَرُّعِ وَعَدَمِ التَّفْكِيرِ.",
+          "نَعَمْ؛ لِأَنَّ النَّصَّ ذَكَرَ أَنَّ النَّوَادِرَ وَالطُّرَفَ تُعَبِّرُ عَنْ ذَكَاءِ الْعَرَبِ وَلُطْفِهِمْ وَقُدْرَتِهِمْ عَلَى التَّعْبِيرِ الْحَسَنِ مَعَ سُرْعَةِ الْبَدِيهَةِ وَالنَّبَاهَةِ وَالْفِطْنَةِ.",
+          "لَا، لَيْسَ لَهَا عَلَاقَةٌ بِالذَّكَاءِ وَالنَّبَاهَةِ.",
+          "تَدُلُّ عَلَى كَثْرَةِ الْكَلَامِ فَقَطْ دُونَ فِطْنَةٍ."
+        ],
+        correctIndex: 1,
+        exactText: "نَعَمْ؛ لِأَنَّ النَّصَّ ذَكَرَ أَنَّ النَّوَادِرَ وَالطُّرَفَ تُعَبِّرُ عَنْ ذَكَاءِ الْعَرَبِ وَلُطْفِهِمْ وَقُدْرَتِهِمْ عَلَى التَّعْبِيرِ الْحَسَنِ مَعَ سُرْعَةِ الْبَدِيهَةِ وَالنَّبَاهَةِ وَالْفِطْنَةِ."
+      },
+
+      // ==================== 2. الحجاج ومجنون بني عجل ====================
+      {
+        section: "٢. الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "١. قَابَلَ الْحَجَّاجُ فِي نُزْهَتِهِ رَجُلًا غَيْرَ عَرَبِيٍّ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: قَابَلَ الْحَجَّاجُ فِي نُزْهَتِهِ رَجُلًا مِنَ الْعَرَبِ."
+      },
+      {
+        section: "٢. الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٢. كَانَ الْحَجَّاجُ وَالِيًا عَلَى الْعِرَاقِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ورد في النص قول الحجاج للرجل: «مَا وَلِيَ الْعِرَاقَ شَرٌّ مِنْهُ»."
+      },
+      {
+        section: "٢. الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٣. كَانَ الرَّجُلُ مِنْ قَبِيلَةِ بَنِي جَمَلٍ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: كَانَ الرَّجُلُ مَجْنُونَ بَنِي عِجْلٍ."
+      },
+      {
+        section: "٢. الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٤. وَصَفَ الرَّجُلُ الْحَجَّاجَ بِالْأَمَانَةِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: وَصَفَ الرَّجُلُ الْحَجَّاجَ بِأَنَّهُ شَرُّ مَنْ وَلِيَ الْعِرَاقَ وَلَمْ يَتَّقِ اللَّهَ فِيهِمْ (كما وصف الأمراء بأنهم خائنون للأمانة)."
+      },
+      {
+        section: "٢. الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٥. نَجَا الرَّجُلُ مِنَ الْعُقُوبَةِ بِسُرْعَةِ بَدِيهَتِهِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — إذ ادّعى أنه يُجنّ في كل يوم مرتين وأن اسمه «مجنون بني عجل»، فضحك الحجاج وأمر له بمال."
+      },
+      {
+        section: "٢. الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٦. غَضِبَ الْحَجَّاجُ مِنَ الرَّجُلِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: ضَحِكَ الْحَجَّاجُ وَأَمَرَ لَهُ بِمَالٍ."
+      },
+      {
+        section: "٢. الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ",
+        type: "الأفكار والفوائد",
+        question: "٧. مَا الْأَفْكَارُ الثَّلَاثُ الَّتِي وَرَدَتْ فِي النَّصِّ الصَّوْتِيِّ «الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ»؟",
+        options: [
+          "١- لقاء الحجاج برجل من العرب وتساؤله عن حال الأمراء. ٢- صراحة الرجل في وصف الأمراء والحجاج. ٣- تخلّص الرجل من العقوبة بادعاء الجنون وإعطاء الحجاج له مالاً.",
+          "١- سفر الحجاج إلى الشام. ٢- بناء مدينة بغداد. ٣- تأسيس أول مكتبة في العراق.",
+          "١- زراعة النخيل في العراق. ٢- التجارة البحرية مع الهند. ٣- صناعة السفن في البصرة.",
+          "١- تعليم الأطفال الشعر العربي. ٢- جمع الأمثال العربية. ٣- وصف الطبيعة في البادية."
+        ],
+        correctIndex: 0,
+        exactText: "• لقاء الحجاج برجل من العرب وتساؤله عن حال الأمراء: خرج الحجاج بن يوسف الثقفي في نزهة فالتقى برجل من العرب وسأله عن حال الأمراء وعن رأيه في الحجاج.\n• صراحة الرجل في وصف الأمراء والحجاج: وصف الرجل الأمراء بأنهم خائنون للأمانة ويظلمون الناس ولا يراقبون الله، وقال إن الحجاج شرّ من ولي العراق ولم يتقِ الله فيهم.\n• تخلّص الرجل من العقوبة بادعاء الجنون وإعطاء الحجاج له مالاً: لما عرف الرجل أن محدثه هو الحجاج، ادّعى أنه «مجنون بني عجل» وأنه يُجنّ مرتين كل يوم، فضحك الحجاج وأمر له بمال."
+      },
+      {
+        section: "٢. الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ",
+        type: "الأفكار والفوائد",
+        question: "٨. مَا الْفَوَائِدُ الثَّلَاثُ الْمُسْتَفَادَةُ مِنَ النَّصِّ «الْحَجَّاجُ وَمَجْنُونُ بَنِي عِجْلٍ»؟",
+        options: [
+          "١- الصدق وتقوى الله في القول حتى أمام ذوي السلطة. ٢- سرعة البديهة وحسن التصرّف في المواقف الحرجة. ٣- سعة الصدر وقبول الطرفة عند القدرة.",
+          "١- تعلم الفروسية والرماية. ٢- حفظ الأنساب العربية. ٣- إتقان فن الخطابة.",
+          "١- تجنب السفر في الصحراء. ٢- الادخار والتجارة. ٣- تعلم اللغات الأجنبية.",
+          "١- الاعتناء بالزراعة. ٢- بناء الحصون والقلاع. ٣- كتابة الرسائل الديوانية."
+        ],
+        correctIndex: 0,
+        exactText: "• الصدق وتقوى الله في القول حتى أمام ذوي السلطة: قال الرجل كلمة الحق في وصف الأمراء والوالي ولم يدارِ أو يجمّل قولَه، موضحاً أن من يلي شؤون الناس ينبغي أن يتقي الله ويراقبه ولا يظلمهم.\n• سرعة البديهة وحسن التصرّف في المواقف الحرجة: استطاع الرجل قلب الموقف لصالحه عندما علم أنه أمام الحجاج، فادّعى أنه يُجنّ مرتين في اليوم وأنه «مجنون بني عجل» ليتفادى العقوبة ويحصل على المال بدلاً منها.\n• سعة الصدر وقبول الطرفة عند القدرة: رغم أن الرجل انتقد الحجاج بشدة، قابل الحجاجُ الموقف بالضحك وأمر له بمال بعد ردّه الطريف."
+      },
+
+      // ==================== 3. باكستان ====================
+      {
+        section: "٣. بَاكِسْتَانُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "١. تَقَعُ بَاكِسْتَانُ فِي قَارَّةِ إِفْرِيقِيَا.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: تَقَعُ بَاكِسْتَانُ فِي جَنُوبِ قَارَّةِ آسِيَا."
+      },
+      {
+        section: "٣. بَاكِسْتَانُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٢. بَاكِسْتَانُ أَكْبَرُ دَوْلَةٍ إِسْلَامِيَّةٍ فِي عَدَدِ السُّكَّانِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: بَاكِسْتَانُ ثَانِي أَكْبَرِ دَوْلَةٍ إِسْلَامِيَّةٍ مِنْ حَيْثُ عَدَدُ السُّكَّانِ."
+      },
+      {
+        section: "٣. بَاكِسْتَانُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٣. يَتَكَلَّمُ سُكَّانُهَا لُغَاتٍ كَثِيرَةً.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ذَكَرَ النَّصُّ أَنَّ سُكَّانَهَا يَتَكَلَّمُونَ لُغَاتٍ كَثِيرَةً، أَشْهَرُهَا اللُّغَةُ الْأُرْدِيَّةُ."
+      },
+      {
+        section: "٣. بَاكِسْتَانُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٤. لَهَا حُدُودٌ بَرِّيَّةٌ مَعَ الصِّينِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ذَكَرَ النَّصُّ أَنَّ لَهَا حُدُودًا بَرِّيَّةً طَوِيلَةً مَعَ أَفْغَانِسْتَانَ وَالصِّينِ وَالْهِنْدِ وَإِيرَانَ."
+      },
+      {
+        section: "٣. بَاكِسْتَانُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٥. عَاصِمَتُهَا بِيشَاوَرُ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: عَاصِمَتُهَا إِسْلَام آبَاد (أَمَّا بِيشَاوَرُ فَهِيَ مِنْ أَشْهَرِ مُدُنِهَا)."
+      },
+      {
+        section: "٣. بَاكِسْتَانُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٦. يَعْتَمِدُ اقْتِصَادُهَا عَلَى الْبِتْرُولِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: يَعْتَمِدُ اقْتِصَادُهَا عَلَى الزِّرَاعَةِ وَالصِّنَاعَةِ."
+      },
+
+      // ==================== 4. البوسنة والهرسك ====================
+      {
+        section: "٤. الْبُوسْنَةُ وَالْهَرْسَكُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "١. تَقَعُ الْبُوسْنَةُ فِي شِمَالِ أُورُوبَّا.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: تَقَعُ فِي إِقْلِيمِ الْبَلْقَانِ جَنُوبَ شَرْقِ أُورُوبَّا."
+      },
+      {
+        section: "٤. الْبُوسْنَةُ وَالْهَرْسَكُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٢. عَاصِمَتُهَا سَرَايِيفُو.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ذَكَرَ النَّصُّ أَنَّ عَاصِمَتَهَا سَرَايِيفُو."
+      },
+      {
+        section: "٤. الْبُوسْنَةُ وَالْهَرْسَكُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٣. دَخَلَهَا الْإِسْلَامُ أَيَّامَ الْأُمَوِيِّينَ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: دَخَلَهَا الْإِسْلَامُ عَامَ 1463م عَلَى يَدِ الْعُثْمَانِيِّينَ."
+      },
+      {
+        section: "٤. الْبُوسْنَةُ وَالْهَرْسَكُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٤. نِسْبَةُ الْمُسْلِمِينَ بِهَا أَكْثَرُ مِنْ 50%.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: نِسْبَةُ الْمُسْلِمِينَ نَحْوُ 45% مِنَ السُّكَّانِ."
+      },
+      {
+        section: "٤. الْبُوسْنَةُ وَالْهَرْسَكُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٥. لَهَا سَاحِلٌ طَوِيلٌ عَلَى الْبَحْرِ الْأَدْرِيَاتِيكِيِّ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: لَهَا سَاحِلٌ صَغِيرٌ بِطُولِ 26 كِيلُومِتْرًا عَلَى الْبَحْرِ الْأَدْرِيَاتِيكِيِّ."
+      },
+      {
+        section: "٤. الْبُوسْنَةُ وَالْهَرْسَكُ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٦. يَقَعُ جُزْءٌ مِنْهَا فِي جِبَالِ الْأَلْبِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ذَكَرَ النَّصُّ أَنَّ جُزْءًا مِنْهَا يَقَعُ فِي جِبَالِ الْأَلْبِ."
+      },
+
+      // ==================== 5. علم الفلك والاكتشافات العلمية ====================
+      {
+        section: "٥. عِلْمُ الْفَلَكِ وَالِاكْتِشَافَاتُ الْعِلْمِيَّةُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "فِيمَ يَسْتَخْدِمُ الْمُسْلِمُونَ عِلْمَ الْفَلَكِ؟",
+        options: [
+          "١- تحديد الأمور الدينية والدنيوية (أوقات الصلوات والصيام والحج). ٢- تحديد مواقيت الظواهر الفلكية (كسوف الشمس وخسوف القمر). ٣- معرفة الاتجاهات في ظلمات البر والبحر برسم مواقع النجوم على خرائطهم.",
+          "في صناعة الساعات الرملية والمائية في القصور فقط.",
+          "في التنبؤ بأحوال الطقس والأمطار لمدة عشر سنوات قادمة.",
+          "في قياس مساحات الأراضي الزراعية وتوزيع المياه."
+        ],
+        correctIndex: 0,
+        exactText: "• تحديد الأمور الدينية والدنيوية: يرتبط علم الفلك بأمور دينهم ودنياهم، وذلك في تحديد أوقات الصلوات والصيام والحج.\n• تحديد مواقيت الظواهر الفلكية: حدد المسلمون مواقيت كسوف الشمس وخسوف القمر.\n• معرفة الاتجاهات في السفر: رسموا مواقع النجوم على خرائطهم ليستفيدوا منها في معرفة الاتجاهات في ظلمات البر والبحر."
+      },
+      {
+        section: "٥. عِلْمُ الْفَلَكِ وَالِاكْتِشَافَاتُ الْعِلْمِيَّةُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "١. لِمَاذَا أَعْطَى اللَّهُ الْإِنْسَانَ الْعَقْلَ؟",
+        options: [
+          "لِيَحْفَظَ الْأَشْعَارَ وَالْأَمْثَالَ الْقَدِيمَةَ فَقَطْ.",
+          "أَعْطَاهُ اللَّهُ الْعَقْلَ لِيُفَكِّرَ وَيَسْتَنْبِطَ الْقَوَانِينَ الطَّبِيعِيَّةَ الَّتِي تُفِيدُهُ فِي حَيَاتِهِ.",
+          "لِيَبْنِيَ الْمُدُنَ وَالْقُصُورَ الْعَالِيَةَ فَقَطْ.",
+          "لِيَتَعَلَّمَ اللُّغَاتِ الْمُخْتَلِفَةَ دُونَ تَفْكِيرٍ."
+        ],
+        correctIndex: 1,
+        exactText: "أَعْطَاهُ اللَّهُ الْعَقْلَ لِيُفَكِّرَ وَيَسْتَنْبِطَ الْقَوَانِينَ الطَّبِيعِيَّةَ الَّتِي تُفِيدُهُ فِي حَيَاتِهِ."
+      },
+      {
+        section: "٥. عِلْمُ الْفَلَكِ وَالِاكْتِشَافَاتُ الْعِلْمِيَّةُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٢. مَا مَجَالُ عِلْمِ الْفِيزْيَاءِ؟",
+        options: [
+          "دِرَاسَةُ النَّبَاتَاتِ وَالْحَيَوَانَاتِ وَالْبِيئَةِ.",
+          "اعْتَنَتِ الْفِيزْيَاءُ بِاكْتِشَافِ الْقَوَانِينِ الطَّبِيعِيَّةِ وَتَوْظِيفِهَا فِي الْمُخْتَرَعَاتِ الْحَدِيثَةِ كَالسَّيَّارَاتِ وَالطَّائِرَاتِ.",
+          "دِرَاسَةُ التَّفَاعُلَاتِ الْكِيمْيَائِيَّةِ وَصِنَاعَةِ الْأَدْوِيَةِ.",
+          "دِرَاسَةُ تَارِيخِ الشُّعُوبِ وَالْحَضَارَاتِ الْقَدِيمَةِ."
+        ],
+        correctIndex: 1,
+        exactText: "اعْتَنَتِ الْفِيزْيَاءُ بِاكْتِشَافِ الْقَوَانِينِ الطَّبِيعِيَّةِ وَتَوْظِيفِهَا فِي الْمُخْتَرَعَاتِ الْحَدِيثَةِ كَالسَّيَّارَاتِ وَالطَّائِرَاتِ."
+      },
+      {
+        section: "٥. عِلْمُ الْفَلَكِ وَالِاكْتِشَافَاتُ الْعِلْمِيَّةُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٣. بِمَ اسْتَفَادَ الْإِنْسَانُ مِنَ الْاكْتِشَافَاتِ الطِّبِّيَّةِ؟",
+        options: [
+          "فِي صِنَاعَةِ الطَّائِرَاتِ وَالسُّفُنِ الْحَدِيثَةِ.",
+          "سَاهَمَتِ الْاكْتِشَافَاتُ الطِّبِّيَّةُ فِي تَشْخِيصِ الْأَمْرَاضِ وَعِلَاجِ الْمَرْضَى وَظُهُورِ الْمُسْتَشْفَيَاتِ الْحَدِيثَةِ.",
+          "فِي زِيَادَةِ الْإِنْتَاجِ الزِّرَاعِيِّ وَالصِّنَاعِيِّ.",
+          "فِي اكْتِشَافِ الْكَوَاكِبِ وَالنُّجُومِ الْبَعِيدَةِ."
+        ],
+        correctIndex: 1,
+        exactText: "سَاهَمَتِ الْاكْتِشَافَاتُ الطِّبِّيَّةُ فِي تَشْخِيصِ الْأَمْرَاضِ وَعِلَاجِ الْمَرْضَى وَظُهُورِ الْمُسْتَشْفَيَاتِ الْحَدِيثَةِ."
+      },
+      {
+        section: "٥. عِلْمُ الْفَلَكِ وَالِاكْتِشَافَاتُ الْعِلْمِيَّةُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٤. كَيْفَ تَتِمُّ الْاكْتِشَافَاتُ الْعِلْمِيَّةُ؟",
+        options: [
+          "عَنْ طَرِيقِ الصُّدْفَةِ وَالتَّخْمِينِ دُونَ تَجْرِبَةٍ أَوْ دَلِيلٍ.",
+          "عَنْ طَرِيقِ: ١- الْمُلَاحَظَةِ الذَّكِيَّةِ لِلظَّوَاهِرِ الَّتِي تَحْدُثُ أَمَامَنَا. ٢- مُحَاوَلَةِ تَفْسِيرِهَا عَنْ طَرِيقِ افْتِرَاضِ فَرَضِيَّاتٍ مُحَدَّدَةٍ. ٣- جَمْعِ الْأَدِلَّةِ وَالْبَرَاهِينِ عَلَى صِحَّةِ تِلْكَ الْفَرَضِيَّةِ. ٤- الْوُصُولِ إِلَى النَّتَائِجِ النِّهَائِيَّةِ.",
+          "عَنْ طَرِيقِ قِرَاءَةِ الْكُتُبِ الْقَدِيمَةِ فَقَطْ دُونَ مُلَاحَظَةٍ.",
+          "عَنْ طَرِيقِ السَّفَرِ إِلَى الْبُلْدَانِ الْبَعِيدَةِ فَقَطْ."
+        ],
+        correctIndex: 1,
+        exactText: "تَتِمُّ عَنْ طَرِيقِ:\n• الْمُلَاحَظَةِ الذَّكِيَّةِ لِلظَّوَاهِرِ الَّتِي تَحْدُثُ أَمَامَنَا.\n• مُحَاوَلَةِ تَفْسِيرِهَا عَنْ طَرِيقِ افْتِرَاضِ فَرَضِيَّاتٍ مُحَدَّدَةٍ.\n• جَمْعِ الْأَدِلَّةِ وَالْبَرَاهِينِ عَلَى صِحَّةِ تِلْكَ الْفَرَضِيَّةِ.\n• الْوُصُولِ إِلَى النَّتَائِجِ النِّهَائِيَّةِ."
+      },
+      {
+        section: "٥. عِلْمُ الْفَلَكِ وَالِاكْتِشَافَاتُ الْعِلْمِيَّةُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٥. أَيْنَ تُجْرَى التَّجَارِبُ الْعِلْمِيَّةُ؟",
+        options: [
+          "فِي الْمَكْتَبَاتِ الْعَامَّةِ.",
+          "تُجْرَى فِي الْمُخْتَبَرَاتِ الْعِلْمِيَّةِ.",
+          "فِي الْأَسْوَاقِ التِّجَارِيَّةِ.",
+          "فِي الْمَلَاعِبِ وَالْحَدَائِقِ."
+        ],
+        correctIndex: 1,
+        exactText: "تُجْرَى فِي الْمُخْتَبَرَاتِ الْعِلْمِيَّةِ."
+      },
+      {
+        section: "٥. عِلْمُ الْفَلَكِ وَالِاكْتِشَافَاتُ الْعِلْمِيَّةُ",
+        type: "اختر الإجابة الصحيحة",
+        question: "٦. مَا الْمَقْصُودُ بِالْمَوْسُوعِيَّةِ الَّتِي تَمَيَّزَ بِهَا الْعَرَبُ؟",
+        options: [
+          "أَنْ يَتَخَصَّصَ الْعَالِمُ فِي فَرْعٍ وَاحِدٍ دَقِيقٍ فَقَطْ طَوَالَ حَيَاتِهِ.",
+          "أَنْ يَجْمَعَ الْوَاحِدُ مِنْهُمْ بَيْنَ أَكْثَرَ مِنْ تَخَصُّصٍ؛ فَتَجِدُ مَنْ يَجْمَعُ بَيْنَ الطِّبِّ وَالْهَنْدَسَةِ، أَوِ الْجُغْرَافِيَا وَصِنَاعَةِ الْأَدْوِيَةِ وَهَكَذَا.",
+          "أَنْ يَكْتُبَ الْعَالِمُ كُتُبَهُ بِعِدَّةِ لُغَاتٍ أَجْنَبِيَّةٍ.",
+          "أَنْ يُسَافِرَ الْعَالِمُ إِلَى جَمِيعِ قَارَّاتِ الْعَالَمِ."
+        ],
+        correctIndex: 1,
+        exactText: "أَنْ يَجْمَعَ الْوَاحِدُ مِنْهُمْ بَيْنَ أَكْثَرَ مِنْ تَخَصُّصٍ؛ فَتَجِدُ مَنْ يَجْمَعُ بَيْنَ الطِّبِّ وَالْهَنْدَسَةِ، أَوِ الْجُغْرَافِيَا وَصِنَاعَةِ الْأَدْوِيَةِ وَهَكَذَا."
+      },
+
+      // ==================== 6. الجامعة الإسلامية العالمية في ماليزيا ====================
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "١. تُوجَدُ الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي ............",
+        options: ["مَالِيزِيَا", "إِنْدُونِيسِيَا", "بَاكِسْتَانَ", "تُرْكِيَا"],
+        correctIndex: 0,
+        exactText: "تُوجَدُ الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "٢. تَأَسَّسَتِ الْجَامِعَةُ الْإِسْلَامِيَّةُ عَامَ ............",
+        options: ["١٩٧٥م", "١٩٨٣م", "١٩٩٠م", "٢٠٠٠م"],
+        correctIndex: 1,
+        exactText: "تَأَسَّسَتِ الْجَامِعَةُ الْإِسْلَامِيَّةُ عَامَ ١٩٨٣م."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "٣. أَسْهَمَتِ السُّعُودِيَّةُ وَ............ وَ............ فِي إِنْشَاءِ الْجَامِعَةِ.",
+        options: [
+          "مِصْرُ وَالْأُرْدُنُّ",
+          "تُرْكِيَا وَبَاكِسْتَانُ",
+          "الْمَغْرِبُ وَتُونُسُ",
+          "الْإِمَارَاتُ وَالْكُوَيْتُ"
+        ],
+        correctIndex: 1,
+        exactText: "أَسْهَمَتِ السُّعُودِيَّةُ وَتُرْكِيَا وَبَاكِسْتَانُ فِي إِنْشَاءِ الْجَامِعَةِ."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "٤. يَقَعُ ............ فِي مَدِينَةِ جُومْبَاكْ.",
+        options: [
+          "الْمَتْحَفُ الْوَطَنِيُّ",
+          "الْحَرَمُ الْجَامِعِيُّ الرَّئِيسُ",
+          "الْمَطَارُ الدَّوْلِيُّ",
+          "مَرْكَزُ الْمُؤْتَمَرَاتِ"
+        ],
+        correctIndex: 1,
+        exactText: "يَقَعُ الْحَرَمُ الْجَامِعِيُّ الرَّئِيسُ فِي مَدِينَةِ جُومْبَاكْ."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "٥. تَقْبَلُ الْجَامِعَةُ الطُّلَّابَ مِنْ دُوَلِ ............",
+        options: [
+          "الِاتِّحَادِ الْأُورُوبِّيِّ",
+          "مُنَظَّمَةِ التَّعَاوُنِ الْإِسْلَامِيِّ",
+          "دُوَلِ الْبَلْقَانِ فَقَطْ",
+          "أَمْرِيكَا الشَّمَالِيَّةِ"
+        ],
+        correctIndex: 1,
+        exactText: "تَقْبَلُ الْجَامِعَةُ الطُّلَّابَ مِنْ دُوَلِ مُنَظَّمَةِ التَّعَاوُنِ الْإِسْلَامِيِّ."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "٦. تَأْخُذُ مَبَانِي الْجَامِعَةِ الطَّابَعَ ............ فِي الْبِنَاءِ.",
+        options: [
+          "الرُّومَانِيَّ",
+          "الْأَنْدَلُسِيَّ",
+          "الصِّينِيَّ",
+          "الْإِغْرِيقِيَّ"
+        ],
+        correctIndex: 1,
+        exactText: "تَأْخُذُ مَبَانِي الْجَامِعَةِ الطَّابَعَ الْأَنْدَلُسِيَّ فِي الْبِنَاءِ."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "١. مَنْ صَاحِبُ فِكْرَةِ الْجَامِعَةِ الْإِسْلَامِيَّةِ الْعَالَمِيَّةِ؟",
+        options: [
+          "رَئِيسُ وُزَرَائِهَا آنَذَاكَ مَهَاتِير مُحَمَّد.",
+          "ابْنُ بَطُّوطَةَ الرَّحَّالَةُ.",
+          "الْجَاحِظُ الْأَدِيبُ.",
+          "الْخَطِيبُ الْبَغْدَادِيُّ."
+        ],
+        correctIndex: 0,
+        exactText: "رَئِيسُ وُزَرَائِهَا آنَذَاكَ مَهَاتِير مُحَمَّد."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٢. مَا الْمُنَظَّمَةُ الَّتِي دَعَمَتْ فِكْرَةَ الْجَامِعَةِ؟",
+        options: [
+          "مُنَظَّمَةُ الْمُؤْتَمَرِ الْإِسْلَامِيِّ.",
+          "مُنَظَّمَةُ الصِّحَّةِ الْعَالَمِيَّةِ.",
+          "مُنَظَّمَةُ الْيُونِسْكُو.",
+          "رَابِطَةُ الْعَالَمِ الْعَرَبِيِّ."
+        ],
+        correctIndex: 0,
+        exactText: "مُنَظَّمَةُ الْمُؤْتَمَرِ الْإِسْلَامِيِّ."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٣. مَا فِكْرَةُ تَأْسِيسِ الْجَامِعَةِ الْإِسْلَامِيَّةِ الْعَالَمِيَّةِ؟",
+        options: [
+          "تَأْسِيسُ جَامِعَةٍ لِتَعْلِيمِ السِّيَاحَةِ وَالْفَنَادِقِ فَقَطْ.",
+          "رَأَى رَئِيسُ وُزَرَائِهَا آنَذَاكَ ضَرُورَةَ وُجُودِ جَامِعَةٍ تُقَدِّمُ الْبَرَامِجَ الْأَكَادِيمِيَّةَ الْمُتَنَوِّعَةَ، وَتَضَعُ الْقِيَمَ الْإِسْلَامِيَّةَ فِي مُقَدِّمَةِ أَهْدَافِهَا.",
+          "تَأْسِيسُ مَعْهَدٍ لِتَعْلِيمِ اللُّغَةِ الْمَالِيزِيَّةِ لِلْأَجَانِبِ فَقَطْ.",
+          "تَأْسِيسُ كُلِّيَّةٍ لِلزِّرَاعَةِ وَالْغَابَاتِ فَقَطْ."
+        ],
+        correctIndex: 1,
+        exactText: "رَأَى رَئِيسُ وُزَرَائِهَا آنَذَاكَ ضَرُورَةَ وُجُودِ جَامِعَةٍ تُقَدِّمُ الْبَرَامِجَ الْأَكَادِيمِيَّةَ الْمُتَنَوِّعَةَ، وَتَضَعُ الْقِيَمَ الْإِسْلَامِيَّةَ فِي مُقَدِّمَةِ أَهْدَافِهَا."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٤. مَا الْعُلُومُ الَّتِي تُدَرَّسُ فِي الْجَامِعَةِ؟",
+        options: [
+          "الْعُلُومُ الشَّرْعِيَّةُ فَقَطْ دُونَ غَيْرِهَا.",
+          "الْعُلُومُ الْإِسْلَامِيَّةُ، وَعُلُومُ اللُّغَةِ الْعَرَبِيَّةِ، وَالْعُلُومُ الطَّبِيعِيَّةُ، وَالْعُلُومُ الطِّبِّيَّةُ، وَالْعُلُومُ الِاجْتِمَاعِيَّةُ، وَغَيْرُهَا مِنَ الْعُلُومِ.",
+          "الْعُلُومُ الطِّبِّيَّةُ وَالصَّيْدَلَانِيَّةُ فَقَطْ.",
+          "عُلُومُ الْحَاسُوبِ وَالْهَنْدَسَةِ فَقَطْ."
+        ],
+        correctIndex: 1,
+        exactText: "الْعُلُومُ الْإِسْلَامِيَّةُ، وَعُلُومُ اللُّغَةِ الْعَرَبِيَّةِ، وَالْعُلُومُ الطَّبِيعِيَّةُ، وَالْعُلُومُ الطِّبِّيَّةُ، وَالْعُلُومُ الِاجْتِمَاعِيَّةُ، وَغَيْرُهَا مِنَ الْعُلُومِ."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٥. مَا نِسْبَةُ الطُّلَّابِ الْأَجَانِبِ فِي الْجَامِعَةِ؟",
+        options: [
+          "نَحْوُ 10% مِنْ عَدَدِ الطُّلَّابِ.",
+          "نَحْوُ 45% مِنْ عَدَدِ الطُّلَّابِ.",
+          "نَحْوُ 20% مِنْ عَدَدِ الطُّلَّابِ.",
+          "نَحْوُ 50% مِنْ عَدَدِ الطُّلَّابِ."
+        ],
+        correctIndex: 0,
+        exactText: "نَحْوُ 10% مِنْ عَدَدِ الطُّلَّابِ."
+      },
+      {
+        section: "٦. الْجَامِعَةُ الْإِسْلَامِيَّةُ الْعَالَمِيَّةُ فِي مَالِيزِيَا",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٦. هَلْ تَعْتَمِدُ الْجَامِعَةُ عَلَى غَيْرِ اللُّغَةِ الْعَرَبِيَّةِ؟ وَضِّحْ.",
+        options: [
+          "لَا، تَعْتَمِدُ عَلَى اللُّغَةِ الْعَرَبِيَّةِ وَحْدَهَا فِي جَمِيعِ التَّخَصُّصَاتِ.",
+          "نَعَمْ؛ فَهِيَ تَعْتَمِدُ اللُّغَةَ الْعَرَبِيَّةَ فِي تَدْرِيسِ الْعُلُومِ الْإِسْلَامِيَّةِ وَعُلُومِ اللُّغَةِ الْعَرَبِيَّةِ، وَتَعْتَمِدُ اللُّغَةَ الْإِنْجِلِيزِيَّةَ فِي بَقِيَّةِ الْعُلُومِ.",
+          "نَعَمْ؛ تَعْتَمِدُ اللُّغَةَ الْفَرَنْسِيَّةَ فِي جَمِيعِ الْعُلُومِ.",
+          "نَعَمْ؛ تَعْتَمِدُ اللُّغَةَ الْأُرْدِيَّةَ فِي تَدْرِيسِ الطِّبِّ وَالْهَنْدَسَةِ."
+        ],
+        correctIndex: 1,
+        exactText: "نَعَمْ؛ فَهِيَ تَعْتَمِدُ اللُّغَةَ الْعَرَبِيَّةَ فِي تَدْرِيسِ الْعُلُومِ الْإِسْلَامِيَّةِ وَعُلُومِ اللُّغَةِ الْعَرَبِيَّةِ، وَتَعْتَمِدُ اللُّغَةَ الْإِنْجِلِيزِيَّةَ فِي بَقِيَّةِ الْعُلُومِ."
+      },
+
+      // ==================== 7. الجامعات الإسلامية ====================
+      {
+        section: "٧. الْجَامِعَاتُ الْإِسْلَامِيَّةُ",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "١. يَحُثُّ الْإِسْلَامُ عَلَى طَلَبِ ............ وَ............",
+        options: [
+          "الْمَالِ وَالتِّجَارَةِ",
+          "الْعِلْمِ وَالتَّفَكُّرِ فِي النَّفْسِ وَالْكَوْنِ",
+          "السَّفَرِ وَالسِّيَاحَةِ",
+          "الشُّهْرَةِ وَالْمَنْصِبِ"
+        ],
+        correctIndex: 1,
+        exactText: "يَحُثُّ الْإِسْلَامُ عَلَى طَلَبِ الْعِلْمِ وَالتَّفَكُّرِ فِي النَّفْسِ وَالْكَوْنِ."
+      },
+      {
+        section: "٧. الْجَامِعَاتُ الْإِسْلَامِيَّةُ",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "٢. اسْتَمَدَّتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ قِيَمَهَا مِنْ ............ وَ............",
+        options: [
+          "الْفَلْسَفَةِ الْيُونَانِيَّةِ وَالرُّومَانِيَّةِ",
+          "كِتَابِ اللَّهِ وَسُنَّةِ رَسُولِهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+          "تَجَارِبِ الْأُمَمِ الْقَدِيمَةِ فَقَطْ",
+          "الْقَوَانِينِ الْوَضْعِيَّةِ الْحَدِيثَةِ"
+        ],
+        correctIndex: 1,
+        exactText: "اسْتَمَدَّتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ قِيَمَهَا مِنْ كِتَابِ اللَّهِ وَسُنَّةِ رَسُولِهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ."
+      },
+      {
+        section: "٧. الْجَامِعَاتُ الْإِسْلَامِيَّةُ",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "٣. تَهْدِفُ الْجَامِعَاتُ الْإِسْلَامِيَّةُ إِلَى تَكْوِينِ جِيلٍ مِنَ ............ فِي الْعُلُومِ، مُتَمَسِّكِينَ ............",
+        options: [
+          "الْمُتَخَصِّصِينَ فِي الْعُلُومِ، مُتَمَسِّكِينَ بِدِينِهِمْ",
+          "التُّجَّارِ فِي الْأَسْوَاقِ، مُتَمَسِّكِينَ بِأَمْوَالِهِمْ",
+          "الرَّحَّالَةِ فِي الْبُلْدَانِ، مُتَمَسِّكِينَ بِعَادَاتِهِمْ",
+          "الشُّعَرَاءِ فِي الْأَدَبِ، مُتَمَسِّكِينَ بِقَصَائِدِهِمْ"
+        ],
+        correctIndex: 0,
+        exactText: "تَهْدِفُ الْجَامِعَاتُ الْإِسْلَامِيَّةُ إِلَى تَكْوِينِ جِيلٍ مِنَ الْمُتَخَصِّصِينَ فِي الْعُلُومِ، مُتَمَسِّكِينَ بِدِينِهِمْ."
+      },
+      {
+        section: "٧. الْجَامِعَاتُ الْإِسْلَامِيَّةُ",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "٤. مِنْ أَهْدَافِ اتِّحَادِ جَامِعَاتِ الْعَالَمِ الْإِسْلَامِيِّ تَبَادُلُ نَتَائِجِ ............",
+        options: [
+          "الْبُحُوثِ الْعِلْمِيَّةِ",
+          "الْمُبَارَيَاتِ الرِّيَاضِيَّةِ",
+          "الصَّفَقَاتِ التِّجَارِيَّةِ",
+          "الْمِهْرَجَانَاتِ السِّيَاحِيَّةِ"
+        ],
+        correctIndex: 0,
+        exactText: "مِنْ أَهْدَافِ اتِّحَادِ جَامِعَاتِ الْعَالَمِ الْإِسْلَامِيِّ تَبَادُلُ نَتَائِجِ الْبُحُوثِ الْعِلْمِيَّةِ."
+      },
+      {
+        section: "٧. الْجَامِعَاتُ الْإِسْلَامِيَّةُ",
+        type: "أَكْمِلْ بِالْكَلِمَةِ الْمُنَاسِبَةِ",
+        question: "٥. تُشَجِّعُ الْجَامِعَاتُ الْإِسْلَامِيَّةُ تَدْرِيسَ اللُّغَةِ ............",
+        options: [
+          "الْعَرَبِيَّةِ (لُغَةِ الْقُرْآنِ الْكَرِيمِ)",
+          "اللَّاتِينِيَّةِ الْقَدِيمَةِ",
+          "الْيُونَانِيَّةِ",
+          "الْإِسْبَانِيَّةِ"
+        ],
+        correctIndex: 0,
+        exactText: "تُشَجِّعُ الْجَامِعَاتُ الْإِسْلَامِيَّةُ تَدْرِيسَ اللُّغَةِ الْعَرَبِيَّةِ (لُغَةِ الْقُرْآنِ الْكَرِيمِ)."
+      },
+      {
+        section: "٧. الْجَامِعَاتُ الْإِسْلَامِيَّةُ",
+        type: "اذْكُرْ ثَلَاثَ أَفْكَارٍ مِنَ النَّصِّ",
+        question: "اذْكُرْ ثَلَاثَ أَفْكَارٍ مِنَ النَّصِّ («الْجَامِعَاتُ الْإِسْلَامِيَّةُ»):",
+        options: [
+          "١- الأسس الدينية والقيمية للحضارة والجامعات الإسلامية. ٢- رسالة الجامعات الإسلامية في إعداد الكوادر والنهوض بالأمة. ٣- أهداف اتحاد جامعات العالم الإسلامي.",
+          "١- تاريخ صناعة السفن. ٢- تطور التجارة في آسيا. ٣- جغرافية البحار والمحيطات.",
+          "١- أنواع الطرف والنوادر. ٢- أشهر كتب الأدب العربي. ٣- قصص الحيوانات في التراث.",
+          "١- أسباب التلوث البيئي. ٢- أهمية الطاقة الشمسية. ٣- حماية الغابات من القطع."
+        ],
+        correctIndex: 0,
+        exactText: "• الأسس الدينية والقيمية للحضارة والجامعات الإسلامية: تقوم الحضارة الإسلامية على العلم المستمد من مبادئ الإسلام وكتابه وسنة نبيه، وتحافظ الجامعات الإسلامية على هذه القيم وتغرسها علماً وعملاً ودعوة.\n• رسالة الجامعات الإسلامية في إعداد الكوادر والنهوض بالأمة: تسعى الجامعات الإسلامية لتكوين جيل متخصص في العلوم ومتمسك بدينه لتلبية حاجات الأمة الإسلامية وتقوية صلتها بدينها وآدابها وأخلاقها والنهوض بها.\n• أهداف اتحاد جامعات العالم الإسلامي: يهدف الاتحاد إلى رفع مستوى البحوث العلمية والتعليم العالي وتطويره، وتبادل البحوث والنتائج والخبرات، وتشجيع تدريس لغة القرآن والثقافة الإسلامية والعناية بالتراث الإسلامي."
+      },
+
+      // ==================== 8. مفهوم البيئة ====================
+      {
+        section: "٨. مَفْهُومُ الْبِيئَةِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "١. الْمَظَاهِرُ الْجُغْرَافِيَّةُ غَيْرُ دَاخِلَةٍ فِي مَفْهُومِ الْبِيئَةِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: الْمَظَاهِرُ الْجُغْرَافِيَّةُ (كَالْجِبَالِ وَالْبِحَارِ وَالصَّحَارِي وَالْغَابَاتِ وَغَيْرِهَا) دَاخِلَةٌ فِي مَفْهُومِ الْبِيئَةِ."
+      },
+      {
+        section: "٨. مَفْهُومُ الْبِيئَةِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٢. يَسْتَطِيعُ الْإِنْسَانُ أَنْ يَتَدَخَّلَ فِي أُمُورِ الطَّبِيعَةِ الَّتِي تَحْدُثُ بِأَمْرِ اللَّهِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: لَا يَسْتَطِيعُ الْإِنْسَانُ أَنْ يَتَدَخَّلَ فِي شُؤُونِ الطَّبِيعَةِ الَّتِي تَحْدُثُ بِأَمْرِ اللَّهِ تَعَالَى (فَلَا يَسْتَطِيعُ مَنْعَ الزَّلَازِلِ أَوِ الْبَرَاكِينِ أَوِ الْقَحْطِ أَوِ الْأَعَاصِيرِ)."
+      },
+      {
+        section: "٨. مَفْهُومُ الْبِيئَةِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٣. مَا يَتَفَاعَلُ مَعَهُ الْإِنْسَانُ إِيجَابًا أَوْ سَلْبًا يَدْخُلُ فِي مَفْهُومِ الْبِيئَةِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ذَكَرَ النَّصُّ أَنَّ الْبِيئَةَ تَشْمَلُ أَيْضًا الْبِيئَةَ الَّتِي يَتَفَاعَلُ مَعَهَا الْإِنْسَانُ فَتُؤَثِّرُ فِي سُلُوكِهِ إِيجَابًا أَوْ سَلْبًا."
+      },
+      {
+        section: "٨. مَفْهُومُ الْبِيئَةِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٤. صَيْدُ الْحَيَوَانَاتِ الْجَائِرُ مِنَ التَّأْثِيرِ الْإِيجَابِيِّ فِي الْبِيئَةِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: صَيْدُ الْحَيَوَانَاتِ الْجَائِرُ مِنَ التَّأْثِيرِ السَّلْبِيِّ فِي الْبِيئَةِ (لِأَنَّهُ يُؤَدِّي إِلَى انْقِرَاضِهَا، بَيْنَمَا مِنَ التَّأْثِيرِ الْإِيجَابِيِّ عَدَمُ الْإِكْثَارِ مِنَ الصَّيْدِ الْجَائِرِ)."
+      },
+      {
+        section: "٨. مَفْهُومُ الْبِيئَةِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٥. نَشْرُ التَّعْلِيمِ وَالثَّقَافَةِ لَهُ عَلَاقَةٌ بِمَوْضُوعِ الْبِيئَةِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ذَكَرَ النَّصُّ أَنَّ نَشْرَ التَّعْلِيمِ وَالثَّقَافَةِ وَرَفْعَ الْأُمِّيَّةِ عَنِ النَّاسِ يُقَلِّلُ مِنْ انْتِشَارِ الْأَوْبِئَةِ وَيُخَفِّفُ مِنْ آثَارِ الْكَوَارِثِ الطَّبِيعِيَّةِ."
+      },
+      {
+        section: "٨. مَفْهُومُ الْبِيئَةِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٦. الْبِيئَةُ النَّظِيفَةُ مُنْتِجَةٌ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ذَكَرَ النَّصُّ الْحَيَاةَ فِي «بِيئَةٍ نَظِيفَةٍ مُنْتِجَةٍ»."
+      },
+
+      // ==================== 9. المحافظة على البيئة ====================
+      {
+        section: "٩. الْمُحَافَظَةُ عَلَى الْبِيئَةِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "١. مَا الْهَدَفُ مِنَ الْمُحَافَظَةِ عَلَى الْبِيئَةِ؟",
+        options: [
+          "حِمَايَةُ الْكَائِنَاتِ الْحَيَّةِ مِنَ الِانْقِرَاضِ، وَالِاعْتِنَاءُ بِالْمَوَارِدِ الطَّبِيعِيَّةِ؛ لِضَمَانِ حَيَاةٍ طَيِّبَةٍ عَلَى كَوْكَبِ الْأَرْضِ.",
+          "زِيَادَةُ عَدَدِ الْمَصَانِعِ وَالسَّيَّارَاتِ فِي الْمُدُنِ الْكُبْرَى.",
+          "الْإِسْرَافُ فِي اسْتِهْلَاكِ الْمِيَاهِ وَالْوَقُودِ.",
+          "قَطْعُ الْغَابَاتِ لِتَوْسِيعِ الطُّرُقِ السَّرِيعَةِ."
+        ],
+        correctIndex: 0,
+        exactText: "حِمَايَةُ الْكَائِنَاتِ الْحَيَّةِ مِنَ الِانْقِرَاضِ، وَالِاعْتِنَاءُ بِالْمَوَارِدِ الطَّبِيعِيَّةِ؛ لِضَمَانِ حَيَاةٍ طَيِّبَةٍ عَلَى كَوْكَبِ الْأَرْضِ."
+      },
+      {
+        section: "٩. الْمُحَافَظَةُ عَلَى الْبِيئَةِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٢. مَا الَّذِي تَحْرِصُ عَلَيْهِ الدُّوَلُ الْمُتَقَدِّمَةُ؟",
+        options: [
+          "تَحْرِصُ عَلَى صِحَّةِ الْبِيئَةِ وَنَظَافَةِ الْأَمَاكِنِ الْعَامَّةِ (بِاعْتِبَارِهَا مِنْ أَهَمِّ الْعَوَامِلِ الرَّئِيسَةِ لِلْمُحَافَظَةِ عَلَى صِحَّةِ الْمُجْتَمَعِ بِشَكْلٍ عَامٍّ).",
+          "تَحْرِصُ عَلَى إِهْمَالِ الْأَمَاكِنِ الْعَامَّةِ وَالْحَدَائِقِ.",
+          "تَحْرِصُ عَلَى الاعْتِمَادِ الْكُلِّيِّ عَلَى الْوَقُودِ التَّقْلِيدِيِّ.",
+          "تَحْرِصُ عَلَى اسْتِخْدَامِ الْأَغْذِيَةِ ذَاتِ الْمَوَادِّ الْحَافِظَةِ."
+        ],
+        correctIndex: 0,
+        exactText: "تَحْرِصُ عَلَى صِحَّةِ الْبِيئَةِ وَنَظَافَةِ الْأَمَاكِنِ الْعَامَّةِ (بِاعْتِبَارِهَا مِنْ أَهَمِّ الْعَوَامِلِ الرَّئِيسَةِ لِلْمُحَافَظَةِ عَلَى صِحَّةِ الْمُجْتَمَعِ بِشَكْلٍ عَامٍّ)."
+      },
+      {
+        section: "٩. الْمُحَافَظَةُ عَلَى الْبِيئَةِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٣. مَا مَصَادِرُ الطَّاقَةِ الْبَدِيلَةِ؟",
+        options: [
+          "الْفَحْمُ الْحَجَرِيُّ وَالنِّفْطُ.",
+          "ذَكَرَ النَّصُّ مِنْهَا: الطَّاقَةَ الشَّمْسِيَّةَ وَالرِّيَاحَ.",
+          "الْحَطَبُ وَالْأَخْشَابُ.",
+          "الْغَازُ الطَّبِيعِيُّ وَالْبِنْزِينُ."
+        ],
+        correctIndex: 1,
+        exactText: "ذَكَرَ النَّصُّ مِنْهَا: الطَّاقَةَ الشَّمْسِيَّةَ وَالرِّيَاحَ."
+      },
+      {
+        section: "٩. الْمُحَافَظَةُ عَلَى الْبِيئَةِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٤. مِنْ أَيْنَ تَبْدَأُ صِحَّةُ الْبِيئَةِ، وَأَيْنَ تَنْتَهِي؟",
+        options: [
+          "لَمْ يُحَدِّدِ النَّصُّ لَفْظًا بِعَيْنِهِ لِبِدَايَةِ صِحَّةِ الْبِيئَةِ (حَيْثُ ذَكَرَ أَنَّ صِحَّةَ الْمُجْتَمَعِ تَبْدَأُ بِصِحَّةِ الْأُسْرَةِ، وَصِحَّةُ الْأُسْرَةِ تَبْدَأُ بِالْبَيْتِ النَّظِيفِ، وَتَنْتَهِي الْبِيئَةُ النَّظِيفَةُ إِلَى حَيَاةٍ طَيِّبَةٍ مُنْتِجَةٍ لِلْإِنْسَانِ وَمُجْتَمَعِهِ عَلَى كَوْكَبِ الْأَرْضِ).",
+          "تَبْدَأُ مِنَ الْمَصَانِعِ الْكَبِيرَةِ وَتَنْتَهِي فِي الْبِحَارِ.",
+          "تَبْدَأُ مِنَ الْمَدَارِسِ وَتَنْتَهِي فِي الْمَطَارَاتِ.",
+          "تَبْدَأُ مِنَ الْغَابَاتِ وَتَنْتَهِي فِي الصَّحَارِي."
+        ],
+        correctIndex: 0,
+        exactText: "من أين تبدأ: لَمْ يُحَدِّدِ النَّصُّ لَفْظًا بِعَيْنِهِ لِبِدَايَةِ صِحَّةِ الْبِيئَةِ (حَيْثُ ذَكَرَ أَنَّ صِحَّةَ الْمُجْتَمَعِ تَبْدَأُ بِصِحَّةِ الْأُسْرَةِ، وَصِحَّةُ الْأُسْرَةِ تَبْدَأُ بِالْبَيْتِ النَّظِيفِ، وَتَنْتَهِي الْبِيئَةُ النَّظِيفَةُ إِلَى حَيَاةٍ طَيِّبَةٍ مُنْتِجَةٍ لِلْإِنْسَانِ وَمُجْتَمَعِهِ عَلَى كَوْكَبِ الْأَرْضِ)."
+      },
+      {
+        section: "٩. الْمُحَافَظَةُ عَلَى الْبِيئَةِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٥. كَيْفَ نَمْنَعُ الْمُتَجَاوِزِينَ وَنُلْزِمُهُمْ بِالْحِفَاظِ عَلَى الْبِيئَةِ؟",
+        options: [
+          "عَنْ طَرِيقِ سَنِّ الْقَوَانِينِ لِمَنْعِ الْمُتَجَاوِزِينَ وَإِلْزَامِهِمْ بِالْمُحَافَظَةِ عَلَى الْبِيئَةِ.",
+          "عَنْ طَرِيقِ تَرْكِهِمْ دُونَ مُحَاسَبَةٍ أَوْ قَوَانِينَ.",
+          "عَنْ طَرِيقِ إِغْلَاقِ جَمِيعِ الْمَحْمِيَّاتِ الطَّبِيعِيَّةِ.",
+          "عَنْ طَرِيقِ مَنْعِ السَّفَرِ بَيْنَ الْمُدُنِ."
+        ],
+        correctIndex: 0,
+        exactText: "عَنْ طَرِيقِ سَنِّ الْقَوَانِينِ لِمَنْعِ الْمُتَجَاوِزِينَ وَإِلْزَامِهِمْ بِالْمُحَافَظَةِ عَلَى الْبِيئَةِ."
+      },
+      {
+        section: "٩. الْمُحَافَظَةُ عَلَى الْبِيئَةِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٦. إِلَى مَاذَا يُؤَدِّي الْإِفْرَاطُ فِي اسْتِخْدَامِ الْمَوَارِدِ الطَّبِيعِيَّةِ؟",
+        options: [
+          "قَدْ يُؤَدِّي إِلَى هَدْرِهَا (وَلِذَلِكَ نَبَّهَ النَّصُّ إِلَى التَّرْبِيَةِ عَلَى عَدَمِ الْإِسْرَافِ فِي اسْتِخْدَامِ الْمَوَارِدِ الطَّبِيعِيَّةِ).",
+          "يُؤَدِّي إِلَى زِيَادَتِهَا وَتَجَدُّدِهَا تِلْقَائِيًّا.",
+          "يُؤَدِّي إِلَى نَظَافَةِ الْهَوَاءِ وَالْمَاءِ.",
+          "يُؤَدِّي إِلَى حِمَايَةِ الْحَيَوَانَاتِ مِنَ الِانْقِرَاضِ."
+        ],
+        correctIndex: 0,
+        exactText: "قَدْ يُؤَدِّي إِلَى هَدْرِهَا (وَلِذَلِكَ نَبَّهَ النَّصُّ إِلَى التَّرْبِيَةِ عَلَى عَدَمِ الْإِسْرَافِ فِي اسْتِخْدَامِ الْمَوَارِدِ الطَّبِيعِيَّةِ)."
+      },
+
+      // ==================== 10. تنظيم المعارض ====================
+      {
+        section: "١٠. تَنْظِيمُ الْمَعَارِضِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "١. الْمَعَارِضُ صِنَاعَةٌ اقْتِصَادِيَّةٌ مُهِمَّةٌ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ورد في النص أن المعارض تعدّ صناعة اقتصادية مهمة لزيادة دخل الدول المنظمة لها."
+      },
+      {
+        section: "١٠. تَنْظِيمُ الْمَعَارِضِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٢. يَعْمَلُ فِي أَمْرِيكَا أَقَلُّ مِنْ مِلْيُونِ مُوَظَّفٍ بِالْمَعَارِضِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: يعمل في أمريكا أكثر من مليون موظف بالمعارض."
+      },
+      {
+        section: "١٠. تَنْظِيمُ الْمَعَارِضِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٣. تُعْقَدُ الصَّفَقَاتُ التِّجَارِيَّةُ فِي هَذِهِ الْمَعَارِضِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 0,
+        exactText: "صَحّ ( ✔ ) — ذكر النص من الفوائد الاقتصادية للمعارض: التبادل التجاري والمعرفي والصفقات التي تُعقد فيها."
+      },
+      {
+        section: "١٠. تَنْظِيمُ الْمَعَارِضِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٤. لَا تَهْتَمُّ الْمَمْلَكَةُ الْعَرَبِيَّةُ السُّعُودِيَّةُ بِالْمَعَارِضِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: تهتم المملكة العربية السعودية بالمعارض، ففيها أكثر من 600 منشأة مهيأة للمعارض وأكثر من 1200 منظم للمعارض."
+      },
+      {
+        section: "١٠. تَنْظِيمُ الْمَعَارِضِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٥. الْمَعَارِضُ مُفِيدَةٌ لِلشَّرِكَاتِ وَلَيْسَ لِلْمُسْتَهْلِكِ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: المعارض مفيدة للشركات وللمستهلك أيضاً؛ حيث يحرص المستهلك على حضورها ويستفيد من تنافس الشركات وتعدد المنتجات وعروض التخفيض والفعاليات الثقافية المصاحبة لها."
+      },
+      {
+        section: "١٠. تَنْظِيمُ الْمَعَارِضِ",
+        type: "صَحّ ( ✔ ) أَوْ خَطَأ ( ✘ )",
+        question: "٦. الْفَوَائِدُ مِنَ الْمَعَارِضِ تِجَارِيَّةٌ فَقَطْ.",
+        options: ["صَحّ ( ✔ )", "خَطَأ ( ✘ )"],
+        correctIndex: 1,
+        exactText: "خَطَأ ( ✘ ) — التصحيح: الفوائد من المعارض ليست تجارية فقط؛ بل تشمل فوائد اقتصادية (كإنفاق الزوار وتوفير الوظائف وفرص عرض المنتجات وتسويقها ودخل الشركات)، وفوائد علمية وثقافية (كجلب الخبراء ونقل الخبرات والتدريب والتطوير وعرض الثقافات والحضارات وإبراز عادات الشعوب وتراثهم)."
+      },
+
+      // ==================== 11. مركز دبي الدولي للمعارض والمؤتمرات ====================
+      {
+        section: "١١. مَرْكَزُ دُبَيِّ الدَّوْلِيُّ لِلْمَعَارِضِ وَالْمُؤْتَمَرَاتِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "١. أَيْنَ يَقَعُ مَرْكَزُ دُبَيِّ الدَّوْلِيُّ لِلْمَعَارِضِ؟",
+        options: [
+          "يَقَعُ بَيْنَ دُبَيِّ الْقَدِيمَةِ وَالْجَدِيدَةِ.",
+          "يَقَعُ فِي مَدِينَةِ جُومْبَاكْ.",
+          "يَقَعُ فِي إِقْلِيمِ الْبَلْقَانِ.",
+          "يَقَعُ عَلَى سَاحِلِ الْبَحْرِ الْأَدْرِيَاتِيكِيِّ."
+        ],
+        correctIndex: 0,
+        exactText: "يَقَعُ بَيْنَ دُبَيِّ الْقَدِيمَةِ وَالْجَدِيدَةِ."
+      },
+      {
+        section: "١١. مَرْكَزُ دُبَيِّ الدَّوْلِيُّ لِلْمَعَارِضِ وَالْمُؤْتَمَرَاتِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٢. مَا مِيزَاتُ هَذَا الْمَوْقِعِ؟",
+        options: [
+          "١- يُمَكِّنُ الزَّائِرَ مِنْ مُشَاهَدَةِ الْمَبَانِي الْحَدِيثَةِ لِلْفَنَادِقِ الْجَدِيدَةِ وَالْعَقَارَاتِ الْمُتَطَوِّرَةِ وَمَرَاكِزِ التَّسَوُّقِ وَالْمُدُنِ التَّرْفِيهِيَّةِ. ٢- يُمَكِّنُهُ مِنْ مُشَاهَدَةِ الْجُزْءِ الْقَدِيمِ مِنْ دُبَيِّ وَحَدَائِقِ خَوْرِ دُبَيِّ وَمَحْمِيَّةِ الطُّيُورِ وَحَدِيقَةِ الْحَيَوَانِ وَالْمَتْحَفِ وَالْمَنَاطِقِ التُّرَاثِيَّةِ وَالشَّوَاطِئِ وَمَلَاعِبِ الْغُولْفِ. ٣- قُرْبُهُ مِنْ مَطَارِ دُبَيِّ الدَّوْلِيِّ (15 دَقِيقَةً) وَمَطَارِ جَبَلِ عَلِيٍّ الدَّوْلِيِّ الْجَدِيدِ (30 دَقِيقَةً).",
+          "يَقَعُ بَعِيدًا عَنِ الْمَطَارَاتِ وَالْفَنَادِقِ بِمَسَافَةِ 5 سَاعَاتٍ.",
+          "يَقْتَصِرُ مَوْقِعُهُ عَلَى الْمَنَاطِقِ الصِّنَاعِيَّةِ الْقَدِيمَةِ فَقَطْ.",
+          "يَقَعُ فِي قِمَّةِ جِبَالِ الْأَلْبِ."
+        ],
+        correctIndex: 0,
+        exactText: "ذَكَرَ النَّصُّ مِنَ الْمِيزَاتِ:\n• يُمَكِّنُ الزَّائِرَ مِنْ مُشَاهَدَةِ الْمَبَانِي الْحَدِيثَةِ لِلْفَنَادِقِ الْجَدِيدَةِ بِالْمَدِينَةِ، وَالْعَقَارَاتِ ذَاتِ التَّصْمِيمَاتِ الْمُتَطَوِّرَةِ، وَالْمَنَاطِقِ التِّجَارِيَّةِ، وَمَرَاكِزِ التَّسَوُّقِ، وَالْمُدُنِ التَّرْفِيهِيَّةِ.\n• يُمَكِّنُ الزَّائِرَ مِنَ الناحية الأخرى مِنْ مُشَاهَدَةِ الْجُزْءِ الْقَدِيمِ مِنْ دُبَيِّ؛ حَيْثُ السُّوقُ وَالْحَدَائِقُ وَالْوِحَدَاتُ السَّكَنِيَّةُ وَالتِّجَارِيَّةُ الْقَدِيمَةُ، إِضَافَةً إِلَى حَدَائِقِ خَوْرِ دُبَيِّ وَمَحْمِيَّةِ الطُّيُورِ الْبَرِّيَّةِ وَحَدِيقَةِ الْحَيَوَانِ وَالْمَتْحَفِ وَالْمَنَاطِقِ التُّرَاثِيَّةِ وَالشَّوَاطِئِ الشَّهِيرَةِ وَمَلَاعِبِ الْغُولْفِ وَغَيْرِهَا مِنَ الْمَعَالِمِ الثَّقَافِيَّةِ وَالتَّرْفِيهِيَّةِ.\n• وُجُودُ مَطَارِ دُبَيِّ الدَّوْلِيِّ عَلَى بُعْدِ 15 دَقِيقَةً فَقَطْ، وَمَطَارِ جَبَلِ عَلِيٍّ الدَّوْلِيِّ الْجَدِيدِ عَلَى بُعْدِ 30 دَقِيقَةً فَقَطْ (وَالَّذِي يُتَوَقَّعُ لَهُ عِنْدَ افْتِتَاحِهِ أَنْ يَكُونَ مِنْ أَكْبَرِ الْمَطَارَاتِ الْعَالَمِيَّةِ)."
+      },
+      {
+        section: "١١. مَرْكَزُ دُبَيِّ الدَّوْلِيُّ لِلْمَعَارِضِ وَالْمُؤْتَمَرَاتِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٣. مَا الَّذِي جَعَلَ هَذَا الْمَرْكَزَ يَحْصُلُ عَلَى الْجَوَائِزِ؟",
+        options: [
+          "شُهْرَةُ الْمَرْكَزِ وَالْخَدَمَاتُ الْمُمْتَازَةُ الَّتِي يُقَدِّمُهَا جَعَلَتْهُ يَحْصُلُ بِانْتِظَامٍ عَلَى الْعَدِيدِ مِنَ الْجَوَائِزِ وَشَهَادَاتِ التَّمَيُّزِ.",
+          "قِدَمُ مَبَانِيهِ وَبَسَاطَةُ تَجْهِيزَاتِهِ.",
+          "اقْتِصَارُهُ عَلَى الْمَعَارِضِ الْمَحَلِّيَّةِ الصَّغِيرَةِ فَقَطْ.",
+          "بُعْدُهُ عَنْ وَسَائِلِ النَّقْلِ وَالْمَطَارَاتِ."
+        ],
+        correctIndex: 0,
+        exactText: "شُهْرَةُ الْمَرْكَزِ وَالْخَدَمَاتُ الْمُمْتَازَةُ الَّتِي يُقَدِّمُهَا جَعَلَتْهُ يَحْصُلُ بِانْتِظَامٍ عَلَى الْعَدِيدِ مِنَ الْجَوَائِزِ وَشَهَادَاتِ التَّمَيُّزِ."
+      },
+      {
+        section: "١١. مَرْكَزُ دُبَيِّ الدَّوْلِيُّ لِلْمَعَارِضِ وَالْمُؤْتَمَرَاتِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٤. هَلْ يَخْتَصُّ الْمَرْكَزُ بِالْمَعَارِضِ التِّجَارِيَّةِ فَقَطْ؟ بَيِّنْ ذَلِكَ.",
+        options: [
+          "نَعَمْ، يَخْتَصُّ بِبَيْعِ السِّلَعِ الِاسْتِهْلَاكِيَّةِ فَقَطْ.",
+          "لَا؛ فَقَدْ أُنْشِئَ مُجَهَّزًا لِعَقْدِ أَكْبَرِ الْمَعَارِضِ الدَّوْلِيَّةِ وَالْمُؤْتَمَرَاتِ الْعَالَمِيَّةِ وَمُخْتَلِفِ الْفَعَالِيَاتِ الْعِلْمِيَّةِ وَالثَّقَافِيَّةِ، كَمَا يَسْتَضِيفُ الْعَدِيدَ مِنَ الْفَعَالِيَاتِ الْمُهِمَّةِ عَلَى مُسْتَوَى الْعَالَمِ مِثْلَ: الْمَجْلِسِ الْعَالَمِيِّ لِمَرَضِ السُّكَّرِ، وَالْمُؤْتَمَرِ الْعَالَمِيِّ لِمَرْضَى الْقَلْبِ، وَالْمُؤْتَمَرَاتِ الْعَالَمِيَّةِ لِلتِّقْنِيَّةِ.",
+          "نَعَمْ، يَخْتَصُّ بِمَعَارِضِ السَّيَّارَاتِ فَقَطْ.",
+          "لَا، بَلْ يَخْتَصُّ بِالْمُبَارَيَاتِ الرِّيَاضِيَّةِ فَقَطْ."
+        ],
+        correctIndex: 1,
+        exactText: "لَا؛ فَقَدْ أُنْشِئَ مُجَهَّزًا لِعَقْدِ أَكْبَرِ الْمَعَارِضِ الدَّوْلِيَّةِ وَالْمُؤْتَمَرَاتِ الْعَالَمِيَّةِ وَمُخْتَلِفِ الْفَعَالِيَاتِ الْعِلْمِيَّةِ وَالثَّقَافِيَّةِ، كَمَا يَسْتَضِيفُ الْعَدِيدَ مِنَ الْفَعَالِيَاتِ الْمُهِمَّةِ عَلَى مُسْتَوَى الْعَالَمِ مِثْلَ: الْمَجْلِسِ الْعَالَمِيِّ لِمَرَضِ السُّكَّرِ، وَالْمُؤْتَمَرِ الْعَالَمِيِّ لِمَرْضَى الْقَلْبِ، وَالْمُؤْتَمَرَاتِ الْعَالَمِيَّةِ لِلتِّقْنِيَّةِ."
+      },
+      {
+        section: "١١. مَرْكَزُ دُبَيِّ الدَّوْلِيُّ لِلْمَعَارِضِ وَالْمُؤْتَمَرَاتِ",
+        type: "أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ",
+        question: "٥. عَلَى مَاذَا يَحْرِصُ الزَّائِرُونَ لِدُبَيِّ؟",
+        options: [
+          "يَحْرِصُ الزَّائِرُونَ عَلَى مُشَاهَدَةِ الْمَعَالِمِ الثَّقَافِيَّةِ وَالتَّرْفِيهِيَّةِ الَّتِي ذَكَرَهَا النَّصُّ (مِثْلَ السُّوقِ وَالْحَدَائِقِ وَالْوِحَدَاتِ السَّكَنِيَّةِ وَالتِّجَارِيَّةِ الْقَدِيمَةِ، وَحَدَائِقِ خَوْرِ دُبَيِّ، وَمَحْمِيَّةِ الطُّيُورِ الْبَرِّيَّةِ، وَحَدِيقَةِ الْحَيَوَانِ، وَالْمَتْحَفِ، وَالْمَنَاطِقِ التُّرَاثِيَّةِ، وَالشَّوَاطِئِ الشَّهِيرَةِ، وَمَلَاعِبِ الْغُولْفِ، وَغَيْرِهَا).",
+          "يَحْرِصُونَ عَلَى زِيَارَةِ الْمَزَارِعِ وَالْغَابَاتِ الْجَبَلِيَّةِ فَقَطْ.",
+          "يَحْرِصُونَ عَلَى دِرَاسَةِ الطَّقْسِ وَالْأَمْطَارِ فَقَطْ.",
+          "يَحْرِصُونَ عَلَى الْبَقَاءِ دَاخِلَ الْمَطَارِ فَقَطْ."
+        ],
+        correctIndex: 0,
+        exactText: "يَحْرِصُ الزَّائِرُونَ عَلَى مُشَاهَدَةِ الْمَعَالِمِ الثَّقَافِيَّةِ وَالتَّرْفِيهِيَّةِ الَّتِي ذَكَرَهَا النَّصُّ (مِثْلَ السُّوقِ وَالْحَدَائِقِ وَالْوِحَدَاتِ السَّكَنِيَّةِ وَالتِّجَارِيَّةِ الْقَدِيمَةِ، وَحَدَائِقِ خَوْرِ دُبَيِّ، وَمَحْمِيَّةِ الطُّيُورِ الْبَرِّيَّةِ، وَحَدِيقَةِ الْحَيَوَانِ، وَالْمَتْحَفِ، وَالْمَنَاطِقِ التُّرَاثِيَّةِ، وَالشَّوَاطِئِ الشَّهِيرَةِ، وَمَلَاعِبِ الْغُولْفِ، وَغَيْرِهَا)."
+      }
+    ];
+
+    const letters = ["أ", "ب", "ج", "د"];
+    const userAnswers = new Array(quizData.length).fill(null);
+
+    function initFilter() {
+      const filterSelect = document.getElementById("sectionFilter");
+      const sections = [...new Set(quizData.map(q => q.section))];
+      sections.forEach(sec => {
+        const count = quizData.filter(q => q.section === sec).length;
+        const opt = document.createElement("option");
+        opt.value = sec;
+        opt.textContent = `${sec} (${count} أسئلة)`;
+        filterSelect.appendChild(opt);
+      });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      const selectedSection = document.getElementById("sectionFilter").value;
+      container.innerHTML = "";
+
+      let currentSection = "";
+      quizData.forEach((item, index) => {
+        if (selectedSection !== "all" && item.section !== selectedSection) return;
+
+        if (item.section !== currentSection) {
+          currentSection = item.section;
+          const secCount = quizData.filter(q => q.section === currentSection).length;
+          const banner = document.createElement("div");
+          banner.className = "section-banner";
+          banner.innerHTML = `
+            <h2>${currentSection}</h2>
+            <span class="section-count">${secCount} أسئلة</span>
+          `;
+          container.appendChild(banner);
+        }
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = `q-card-${index}`;
+
+        const answeredChoice = userAnswers[index];
+        const isAnswered = answeredChoice !== null;
+        const isCorrect = answeredChoice === item.correctIndex;
+
+        if (isAnswered) {
+          card.classList.add(isCorrect ? "answered-correct" : "answered-wrong");
+        }
+
+        const isTF = item.options.length === 2;
+        const optionsHTML = item.options.map((optText, optIdx) => {
+          let btnClass = "option-btn";
+          if (isAnswered) {
+            if (optIdx === item.correctIndex) {
+              btnClass += " correct";
+            } else if (optIdx === answeredChoice) {
+              btnClass += " wrong";
+            }
+          }
+          return `
+            <button
+              class="${btnClass}"
+              onclick="selectAnswer(${index}, ${optIdx})"
+              ${isAnswered ? "disabled" : ""}
+            >
+              <span class="option-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join("");
+
+        let feedbackHTML = "";
+        if (isAnswered) {
+          feedbackHTML = `
+            <div class="feedback-box show ${isCorrect ? "correct" : "wrong"}">
+              <div class="feedback-status">
+                ${isCorrect ? "✔ إجابة صحيحة!" : "✘ إجابة خاطئة — الإجابة الصحيحة من النص:"}
+              </div>
+              <div class="feedback-detail">${item.exactText}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-meta">
+            <span class="q-number">سؤال ${index + 1} من ${quizData.length}</span>
+            <span class="q-type-tag">${item.type}</span>
+          </div>
+          <div class="q-title">${item.question}</div>
+          <div class="options-grid ${isTF ? "tf-grid" : ""}">
+            ${optionsHTML}
+          </div>
+          ${feedbackHTML}
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateStats();
+    }
+
+    function selectAnswer(questionIndex, optionIndex) {
+      if (userAnswers[questionIndex] !== null) return;
+      userAnswers[questionIndex] = optionIndex;
+      renderQuiz();
+    }
+
+    function updateStats() {
+      const total = quizData.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          answered++;
+          if (ans === quizData[idx].correctIndex) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      const pct = Math.round((answered / total) * 100);
+      const scorePct = Math.round((correct / total) * 100);
+
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("answeredCount").textContent = answered;
+      document.getElementById("scoreCount").textContent = correct;
+      document.getElementById("totalScoreMax").textContent = total;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+
+      document.getElementById("finalScore").textContent = correct;
+      document.getElementById("finalTotal").textContent = total;
+      document.getElementById("finalPercent").textContent = `${scorePct}%`;
+      document.getElementById("finalCorrect").textContent = correct;
+      document.getElementById("finalWrong").textContent = wrong;
+      document.getElementById("finalRemaining").textContent = total - answered;
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < userAnswers.length; i++) {
+        userAnswers[i] = null;
+      }
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToResult() {
+      document.getElementById("finalStage").scrollIntoView({ behavior: "smooth" });
+    }
+
+    initFilter();
+    renderQuiz();
+  </script>
+</body>
+</html>
